@@ -11,8 +11,7 @@ id_ed25519*
 *secret*
 
 # ===== 개인정보 · 업무 데이터 =====
-docs/resume.pdf
-docs/sales.csv
+docs/
 
 # ===== 로그 · 백업 · 임시 파일 =====
 *.log

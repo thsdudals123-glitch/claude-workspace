@@ -3,23 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>손영민 · 개발자 포트폴리오</title>
-  <meta name="description" content="반복되는 일을 자동화하는 개발자 손영민의 포트폴리오입니다. 백엔드·풀스택 경력과 연락처를 소개합니다.">
+  <title>손영민 · 웹 개발자 포트폴리오</title>
+  <meta name="description" content="공공·SI 현장에서 8년 넘게 웹 서비스를 만들어 온 웹 개발자 손영민의 포트폴리오입니다. Java·Spring·전자정부프레임워크 기반 프로젝트 경력을 소개합니다.">
   <meta name="theme-color" content="#0b1a33">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 
   <!-- 링크 공유 미리보기 (카카오톡·슬랙·SNS) -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ko_KR">
-  <meta property="og:title" content="손영민 · 개발자 포트폴리오">
-  <meta property="og:description" content="반복되는 일을 자동화하는 개발자 손영민의 포트폴리오입니다.">
+  <meta property="og:title" content="손영민 · 웹 개발자 포트폴리오">
+  <meta property="og:description" content="공공·SI 프로젝트 14건, 8년 이상의 웹 개발 경력. Java · Spring · 전자정부프레임워크.">
   <meta name="twitter:card" content="summary">
   <style>
     /* 기본 = 다크모드 (남색 배경) */
     :root {
       --bg: #0b1a33; --surface: #11254a; --text: #f1f5f9; --muted: #a7b4cc;
       --line: #1e3560; --accent: #2dd4bf; --accent-soft: #0f3b4c;
-      --radius: 14px; --max: 880px;
+      --radius: 14px; --max: 920px;
       color-scheme: dark;
     }
     /* 전환 버튼으로 선택했을 때만 라이트모드 */
@@ -29,11 +29,12 @@
       color-scheme: light;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; scroll-padding-top: 72px; }
     body {
       font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
       background: var(--bg); color: var(--text); line-height: 1.7;
       -webkit-font-smoothing: antialiased; word-break: keep-all;
+      transition: background-color .2s, color .2s;
     }
     a { color: inherit; }
     .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
@@ -46,7 +47,7 @@
     }
     nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 60px; }
     nav .logo { font-weight: 800; text-decoration: none; letter-spacing: -0.02em; }
-    nav ul { display: flex; gap: 24px; list-style: none; }
+    nav ul { display: flex; gap: 22px; list-style: none; }
     nav ul a { text-decoration: none; color: var(--muted); font-size: 0.95rem; }
     nav ul a:hover { color: var(--accent); }
     nav .right { display: flex; align-items: center; gap: 20px; }
@@ -60,18 +61,24 @@
     }
     .theme-toggle:hover { border-color: var(--accent); transform: translateY(-1px); }
     .theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-    body { transition: background-color .2s, color .2s; }
 
     /* 소개 */
-    .hero { padding: 96px 0 72px; }
+    .hero { padding: 88px 0 64px; }
     .badge {
       display: inline-block; padding: 4px 12px; border-radius: 999px;
       background: var(--accent-soft); color: var(--accent);
       font-size: 0.85rem; font-weight: 600; margin-bottom: 20px;
     }
-    .hero h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); line-height: 1.2; letter-spacing: -0.03em; }
+    .hero h1 { font-size: clamp(2.1rem, 6vw, 3.3rem); line-height: 1.22; letter-spacing: -0.03em; }
     .hero h1 span { color: var(--accent); }
-    .hero p { margin-top: 20px; font-size: 1.1rem; color: var(--muted); max-width: 600px; }
+    .hero p { margin-top: 20px; font-size: 1.08rem; color: var(--muted); max-width: 640px; }
+    .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 36px; max-width: 640px; }
+    .stat {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 16px 18px;
+    }
+    .stat b { display: block; font-size: 1.6rem; letter-spacing: -0.02em; color: var(--accent); line-height: 1.2; }
+    .stat span { font-size: 0.85rem; color: var(--muted); }
     .btns { display: flex; gap: 12px; margin-top: 32px; flex-wrap: wrap; }
     .btn {
       padding: 12px 22px; border-radius: 10px; font-weight: 600; text-decoration: none;
@@ -84,22 +91,54 @@
     section { padding: 64px 0; border-top: 1px solid var(--line); }
     section h2 { font-size: 1.6rem; letter-spacing: -0.02em; margin-bottom: 32px; }
     section h2::before { content: "— "; color: var(--accent); }
+    section h2 small { font-size: 0.95rem; font-weight: 500; color: var(--muted); margin-left: 8px; }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tags span {
+      font-size: 0.8rem; padding: 2px 10px; border-radius: 6px;
+      border: 1px solid var(--line); color: var(--muted);
+    }
+
+    /* 기술 스택 */
+    .skills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .skill {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px;
+    }
+    .skill h3 { font-size: 1rem; margin-bottom: 12px; }
+    .skill h3 em { font-style: normal; color: var(--accent); margin-right: 6px; }
+    .skill .tags span { font-size: 0.85rem; color: var(--text); }
 
     /* 경력 */
     .timeline { display: grid; gap: 20px; }
     .job {
       background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
-      padding: 28px; display: grid; grid-template-columns: 160px 1fr; gap: 24px;
+      padding: 28px; display: grid; grid-template-columns: 150px 1fr; gap: 24px;
     }
     .job .when { color: var(--muted); font-size: 0.9rem; font-variant-numeric: tabular-nums; }
-    .job h3 { font-size: 1.15rem; }
-    .job .role { color: var(--accent); font-weight: 600; font-size: 0.95rem; margin-bottom: 10px; }
-    .job ul { padding-left: 18px; color: var(--muted); }
-    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
-    .tags span {
-      font-size: 0.8rem; padding: 2px 10px; border-radius: 6px;
-      border: 1px solid var(--line); color: var(--muted);
+    .job .when b { display: block; color: var(--accent); font-weight: 600; font-size: 0.85rem; margin-top: 2px; }
+    .job h3 { font-size: 1.2rem; }
+    .job .role { color: var(--accent); font-weight: 600; font-size: 0.95rem; }
+    .projects { list-style: none; margin-top: 16px; display: grid; gap: 18px; }
+    .projects li { padding-left: 16px; border-left: 2px solid var(--line); }
+    .projects h4 { font-size: 1rem; line-height: 1.5; }
+    .projects .period { font-size: 0.82rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .projects p { color: var(--muted); font-size: 0.93rem; margin: 4px 0 8px; }
+    .pl {
+      font-size: 0.72rem; font-weight: 700; padding: 1px 7px; border-radius: 5px; margin-left: 6px;
+      background: var(--accent-soft); color: var(--accent); vertical-align: 2px;
     }
+
+    /* 학력 · 자격증 */
+    .two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px;
+    }
+    .card h3 { font-size: 1rem; margin-bottom: 14px; color: var(--accent); }
+    .rows { list-style: none; display: grid; gap: 10px; }
+    .rows li { display: grid; grid-template-columns: 76px 1fr; gap: 12px; }
+    .rows .d { color: var(--muted); font-size: 0.88rem; font-variant-numeric: tabular-nums; padding-top: 1px; }
+    .rows .t b { display: block; }
+    .rows .t span { color: var(--muted); font-size: 0.88rem; }
 
     /* 연락처 */
     .contact-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
@@ -107,7 +146,7 @@
       background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
       padding: 24px; text-decoration: none; transition: border-color .15s, transform .15s;
     }
-    .contact:hover { border-color: var(--accent); transform: translateY(-2px); }
+    a.contact:hover { border-color: var(--accent); transform: translateY(-2px); }
     .contact .label { font-size: 0.85rem; color: var(--muted); }
     .contact .value { font-weight: 600; margin-top: 4px; overflow-wrap: anywhere; }
 
@@ -115,13 +154,17 @@
 
     /* 반응형: 태블릿·모바일 */
     @media (max-width: 720px) {
-      nav ul { gap: 16px; }
-      .hero { padding: 64px 0 48px; }
+      nav ul { gap: 14px; }
+      nav ul li.hide-sm { display: none; }
+      .hero { padding: 56px 0 44px; }
       .job { grid-template-columns: 1fr; gap: 8px; padding: 22px; }
-      .contact-grid { grid-template-columns: 1fr; }
+      .skills, .two-col, .contact-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 420px) {
       nav ul li:first-child { display: none; }
+      .stats { gap: 8px; }
+      .stat { padding: 12px; }
+      .stat b { font-size: 1.3rem; }
     }
   </style>
   <script>
@@ -140,8 +183,9 @@
       <a href="#top" class="logo">손영민</a>
       <div class="right">
         <ul>
-          <li><a href="#about">소개</a></li>
+          <li><a href="#skills">기술</a></li>
           <li><a href="#career">경력</a></li>
+          <li class="hide-sm"><a href="#education">학력·자격</a></li>
           <li><a href="#contact">연락처</a></li>
         </ul>
         <button type="button" class="theme-toggle" id="theme-toggle"></button>
@@ -150,14 +194,19 @@
   </nav>
 
   <header class="hero" id="top">
-    <div class="wrap" id="about">
-      <span class="badge">Developer</span>
-      <h1>안녕하세요,<br>개발자 <span>손영민</span>입니다.</h1>
+    <div class="wrap">
+      <span class="badge">Web Developer</span>
+      <h1>안녕하세요,<br>웹 개발자 <span>손영민</span>입니다.</h1>
       <p>
-        문제를 작게 나누고, 한 단계씩 확인하며 해결하는 개발자입니다.
-        반복되는 일을 자동화해 사람이 더 중요한 일에 집중할 수 있도록 돕는 것을 좋아하며,
-        최근에는 AI 도구를 활용한 업무 자동화에 관심을 두고 있습니다.
+        공공·SI 현장에서 8년 넘게 웹 서비스를 만들어 왔습니다.
+        Java·Spring·전자정부프레임워크 기반 백엔드부터 jQuery·JavaScript 화면까지,
+        분석 단계부터 오픈과 유지보수까지 책임지고 개발합니다.
       </p>
+      <div class="stats">
+        <div class="stat"><b>8년+</b><span>웹 개발 경력</span></div>
+        <div class="stat"><b>14건</b><span>참여 프로젝트</span></div>
+        <div class="stat"><b>5곳</b><span>근무 회사</span></div>
+      </div>
       <div class="btns">
         <a href="#career" class="btn primary">경력 보기</a>
         <a href="#contact" class="btn">연락하기</a>
@@ -166,50 +215,190 @@
   </header>
 
   <main>
+    <section id="skills">
+      <div class="wrap">
+        <h2>기술 스택</h2>
+        <div class="skills">
+          <div class="skill">
+            <h3><em>01</em>Backend</h3>
+            <div class="tags"><span>Java</span><span>Spring Boot</span><span>Spring</span><span>전자정부프레임워크</span><span>JSP · JSTL</span><span>MyBatis</span><span>iBatis</span><span>C# .NET</span></div>
+          </div>
+          <div class="skill">
+            <h3><em>02</em>Frontend</h3>
+            <div class="tags"><span>JavaScript</span><span>jQuery</span><span>HTML5 · CSS3</span><span>AngularJS</span><span>WebSquare</span><span>Chart.js</span><span>FusionCharts</span></div>
+          </div>
+          <div class="skill">
+            <h3><em>03</em>Database</h3>
+            <div class="tags"><span>Oracle</span><span>MariaDB</span><span>MySQL</span><span>CUBRID</span><span>MS SQL</span></div>
+          </div>
+          <div class="skill">
+            <h3><em>04</em>DevOps · 협업</h3>
+            <div class="tags"><span>GitLab</span><span>SVN</span><span>Jenkins</span><span>Linux · Ubuntu</span><span>JBoss</span><span>Kafka</span><span>MQTT</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="career">
       <div class="wrap">
-        <h2>경력 사항</h2>
+        <h2>경력 사항 <small>총 8년+</small></h2>
         <div class="timeline">
 
           <article class="job">
-            <div class="when">2024.03 – 현재</div>
+            <div class="when">2025.03 – 현재</div>
             <div>
-              <h3>(주)넥스트웨이브</h3>
-              <div class="role">백엔드 개발자</div>
-              <ul>
-                <li>사내 업무 자동화 플랫폼 설계·개발, 반복 업무 처리 시간 60% 단축</li>
-                <li>외부 API 연동 모듈 표준화 및 장애 알림(디스코드·슬랙) 체계 구축</li>
+              <h3>케이씨넷</h3>
+              <div class="role">EC포탈팀 · 프리랜서</div>
+              <ul class="projects">
+                <li>
+                  <h4>전자상거래 전용 통관플랫폼 구축 (불법마약 밀수단속 포함)</h4>
+                  <div class="period">2025.03 – 2026.09</div>
+                  <p>메인 기능인 개인통관고유부호를 담당했습니다. 통계 그래프용 배치 프로그램, 실명확인 연계, 예상세액 조회, CI/CN/DN 기반 로그인·Any-ID 로그인 보조, 페이지 공통 브레드크럼·도움말을 개발했습니다. 대규모 대민 사이트를 분석 단계부터 오픈까지 여러 팀과 협업해 완료했습니다.</p>
+                  <div class="tags"><span>전자정부프레임워크</span><span>Java</span><span>Oracle</span><span>JSP</span><span>jQuery</span><span>GitLab</span><span>FusionCharts</span></div>
+                </li>
               </ul>
-              <div class="tags"><span>Python</span><span>FastAPI</span><span>PostgreSQL</span><span>Docker</span></div>
             </div>
           </article>
 
           <article class="job">
-            <div class="when">2022.01 – 2024.02</div>
+            <div class="when">2023.05 – 2025.03<b>1년 11개월</b></div>
             <div>
-              <h3>(주)코드브릿지</h3>
-              <div class="role">풀스택 개발자</div>
-              <ul>
-                <li>B2B 대시보드 서비스 프런트엔드 리뉴얼, 페이지 로딩 속도 2배 개선</li>
-                <li>클라우드 서버 운영 및 배포 자동화(CI/CD) 파이프라인 구축</li>
+              <h3>지엔소프트</h3>
+              <div class="role">공공3사업부 · 과장</div>
+              <ul class="projects">
+                <li>
+                  <h4>데이터 융복합 관리 체계 구축 사업 (3차)</h4>
+                  <div class="period">2023.05 – 2023.12</div>
+                  <p>통계청 통계등록부 개발을 담당했습니다. 테이블 표준화에 맞춰 기존 프로시저의 컬럼을 표준 컬럼명으로 변경하고, 통계등록부를 조회하는 그리드 형태의 뷰 페이지를 구축했습니다.</p>
+                  <div class="tags"><span>전자정부프레임워크</span><span>Java</span><span>Oracle</span><span>JSP</span><span>jQuery</span><span>SVN</span></div>
+                </li>
+                <li>
+                  <h4>근로자 인사관리시스템 클라우드 전환 고도화</h4>
+                  <div class="period">2024.02</div>
+                  <p>외출·연차·초과근무·수당·출장 등 인사정보 관리 시스템입니다. 선오픈 후 문제가 생겨 긴급 투입되어 초과근무·보상휴가 파트를 맡아 일정 내 마무리했고, Oracle → CUBRID 전환에 대응했습니다.</p>
+                  <div class="tags"><span>전자정부프레임워크</span><span>Java</span><span>CUBRID</span><span>JSP</span><span>jQuery</span><span>SVN</span></div>
+                </li>
+                <li>
+                  <h4>유비스 개선 클라우드 전환 고도화</h4>
+                  <div class="period">2024.03 – 2025.03</div>
+                  <p>예약·우편·게시판·명함과 SSO 연계를 제공하는 통계청 내부 업무 사이트에서 우편·명함·SMS·설문평가·일정을 담당했습니다. Scriptlet 기반 레거시를 분석하고, JBoss 설정과 배포를 직접 진행했습니다.</p>
+                  <div class="tags"><span>전자정부프레임워크</span><span>Java</span><span>Oracle</span><span>CUBRID</span><span>JSP</span><span>Scriptlet</span><span>SVN</span></div>
+                </li>
               </ul>
-              <div class="tags"><span>TypeScript</span><span>React</span><span>Node.js</span><span>Oracle Cloud</span></div>
             </div>
           </article>
 
           <article class="job">
-            <div class="when">2020.07 – 2021.12</div>
+            <div class="when">2020.06 – 2023.02<b>2년 9개월</b></div>
             <div>
-              <h3>스튜디오 픽셀랩</h3>
-              <div class="role">웹 개발자</div>
-              <ul>
-                <li>중소기업·소상공인 웹사이트 20여 건 제작 (WordPress 기반)</li>
-                <li>반응형 퍼블리싱 및 사이트 유지보수, 보안 업데이트 관리</li>
+              <h3>에이직스</h3>
+              <div class="role">SI솔루션 기술개발팀 · 대리(팀장)</div>
+              <ul class="projects">
+                <li>
+                  <h4>위험성 평가 기반 공사현장 자율안전 솔루션</h4>
+                  <div class="period">2022.06 – 2023.03</div>
+                  <p>중대재해처벌법 시행에 맞춰 한전 공사현장 정보를 실시간으로 확인하는 모니터링 시스템을 개발했습니다(근로자·작업 현황, CCTV, 작업 보고서, 통계). 2022 BIXPO 전시 현장에서 실시간 유지보수를 맡았습니다.</p>
+                  <div class="tags"><span>전자정부프레임워크</span><span>Java</span><span>MariaDB</span><span>Kafka</span><span>MQTT</span><span>Chart.js</span></div>
+                </li>
+                <li>
+                  <h4>계룡시 IoT 무선통신망 모니터링</h4>
+                  <div class="period">2022.01</div>
+                  <p>무단투기 감시 CCTV의 상태 모니터링과 웹 에이전트 기반 디바이스 설정 페이지를 개발했습니다. 10초 주기 로그로 테이블 용량이 초과되는 문제를 이벤트 스케줄러 백업 프로시저로 해결했습니다.</p>
+                  <div class="tags"><span>전자정부프레임워크</span><span>Java</span><span>MariaDB</span><span>Jenkins</span><span>Chart.js</span></div>
+                </li>
+                <li>
+                  <h4>K-Water 통합업무 시스템 구축</h4>
+                  <div class="period">2021.07 – 2022.01</div>
+                  <p>WebSquare UI 플랫폼 기반 통합업무 시스템에서 교육 포털(교육·시설·교육비 관리)을 담당했습니다. 외부 업체와 협업하며 대규모 프로젝트를 완료했습니다.</p>
+                  <div class="tags"><span>전자정부프레임워크</span><span>Java</span><span>Oracle</span><span>MariaDB</span><span>WebSquare</span></div>
+                </li>
+                <li>
+                  <h4>참네트 서버랙 모니터링 (RMS)<span class="pl">PL</span></h4>
+                  <div class="period">2021.02 – 2021.06</div>
+                  <p>랙별 전력·온도·습도·최대전력량 모니터링과 관리자 페이지를 구축하고, 장애 기준치 초과 시 담당자에게 문자가 가도록 SMS 서비스와 연동했습니다. 처음 PL을 맡아 업무 분배와 회의 조율을 수행했습니다.</p>
+                  <div class="tags"><span>전자정부프레임워크</span><span>Java</span><span>MyBatis</span><span>MariaDB</span><span>Jenkins</span><span>SVN</span></div>
+                </li>
+                <li>
+                  <h4>충남대학교 Flex → JSP 전환</h4>
+                  <div class="period">2020.10 – 2021.01</div>
+                  <p>Flex 기술 지원 종료에 따라 수강신청·교수공채·학부/대학원 입시 페이지를 JSP로 전환했습니다. 배포일 접속 폭주로 서버가 다운되는 문제를 대량접속제어 솔루션 적용으로 해결했습니다.</p>
+                  <div class="tags"><span>JSP</span><span>MyBatis</span><span>Oracle</span><span>jQuery</span><span>MXML</span><span>OZ Viewer</span></div>
+                </li>
+                <li>
+                  <h4>밀양 스마트팜 모니터링</h4>
+                  <div class="period">2020.07 – 2020.08</div>
+                  <p>농가 센서의 날씨·온도·습도 데이터를 보여주는 모니터링 웹을 구축했습니다. 다음 주소 API로 좌표를 구해 네이버 지도에 표시하고, OpenWeather API로 현지 날씨를 연동했습니다.</p>
+                  <div class="tags"><span>전자정부프레임워크</span><span>Java</span><span>MariaDB</span><span>네이버 지도 API</span><span>OpenWeather API</span><span>Chart.js</span></div>
+                </li>
+                <li>
+                  <h4>충남도청 SMS 보안 강화</h4>
+                  <div class="period">2020.07 – 2020.08</div>
+                  <p>문자 전송 서비스에 부서별 정보수정, 비밀번호 5회 오류 시 계정 잠금, 관리자 사용자 관리 기능을 추가하고 유지보수와 현장 배포를 진행했습니다.</p>
+                  <div class="tags"><span>Spring</span><span>Java</span><span>iBatis</span><span>MariaDB</span><span>JSP</span></div>
+                </li>
               </ul>
-              <div class="tags"><span>WordPress</span><span>PHP</span><span>JavaScript</span><span>CSS</span></div>
             </div>
           </article>
 
+          <article class="job">
+            <div class="when">2019.04 – 2020.02<b>11개월</b></div>
+            <div>
+              <h3>아이비데이타</h3>
+              <div class="role">SI사업부 · 사원</div>
+              <ul class="projects">
+                <li>
+                  <h4>항공우주연구원 MIS 비목체계 개편</h4>
+                  <div class="period">2019.08 – 2020.02</div>
+                  <p>비용코드 증가에 따라 (구)비용코드를 (신)비용코드로 개편하고 관련 페이지를 전면 수정했습니다.</p>
+                  <div class="tags"><span>C# .NET</span><span>WinForms</span><span>MS SQL</span><span>Git</span></div>
+                </li>
+                <li>
+                  <h4>개인맞춤형 건강관리</h4>
+                  <div class="period">2019.04 – 2019.08</div>
+                  <p>의료기기의 신체·심장·호흡·근골격계 데이터를 REST API로 받아 가공하고, 환자 상태를 확인하는 반응형 웹을 구축했습니다.</p>
+                  <div class="tags"><span>Angular</span><span>Spring Boot</span><span>MariaDB</span><span>SVN</span></div>
+                </li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="job">
+            <div class="when">2018.04 – 2019.03<b>1년</b></div>
+            <div>
+              <h3>브이젠</h3>
+              <div class="role">연구개발팀 · 사원</div>
+              <ul class="projects">
+                <li>
+                  <h4>VPP(가상발전소) 발전량 예측·관리</h4>
+                  <p>발전소와 기후 데이터를 수집해 발전량을 예측하고, 전력입찰·ESS 충방전 계획을 관리하는 웹 사이트를 개발했습니다.</p>
+                  <div class="tags"><span>Spring</span><span>MariaDB</span></div>
+                </li>
+              </ul>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="wrap">
+        <h2>학력 · 자격증</h2>
+        <div class="two-col">
+          <div class="card">
+            <h3>학력</h3>
+            <ul class="rows">
+              <li><span class="d">2010 – 2018</span><span class="t"><b>경북대학교</b><span>컴퓨터공학부 · 졸업</span></span></li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>자격증 · 어학</h3>
+            <ul class="rows">
+              <li><span class="d">2017.10</span><span class="t"><b>OPIc</b><span>ACTFL</span></span></li>
+              <li><span class="d">2012.12</span><span class="t"><b>1종 보통 운전면허</b><span>경찰청</span></span></li>
+              <li><span class="d">2009.10</span><span class="t"><b>정보처리기능사</b><span>한국산업인력공단</span></span></li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
@@ -222,6 +411,10 @@
             <div class="label">GitHub</div>
             <div class="value">github.com/thsdudals123-glitch</div>
           </a>
+          <div class="contact">
+            <div class="label">희망 근무</div>
+            <div class="value">정규직 · 프리랜서 / 대전 지역</div>
+          </div>
         </div>
       </div>
     </section>

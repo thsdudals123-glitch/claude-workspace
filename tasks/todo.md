@@ -88,3 +88,11 @@
 - [x] 4. 실제 주소로 검증: 메인 200 · /CLAUDE.md 404 · 커스텀 404 · 보안 헤더 · 브라우저 화면
 - [x] 5. DEPLOY.md 에 배포 주소·방식 기록 → 커밋·push → progress.md 기록
 - [ ] 6. (사용자) Vercel 계정 2단계 인증(2FA) 켜기 — https://vercel.com/account/settings/authentication
+
+## 2026-12-08 — 실제 이력서(docs/sympro.pdf)로 포트폴리오 교체 + 배포 (🔄 진행 중)
+
+- [x] 0. 공개 범위 확인 — 경력·기술·학력·자격증·희망근무만 / 전화·주소·이메일·나이·성별·사진·연봉·학점 제외
+- [x] 1. `.gitignore` 를 `docs/` 폴더 전체 제외로 변경 (sympro.pdf 가 제외 안 되던 문제), 기존 index.html 은 `backup/` 에 .bak 백업
+- [ ] 2. `portfolio/index.html` 내용 교체 (남색 디자인·테마 전환 유지)
+- [ ] 3. 민감정보 미포함 자동 검사 + 브라우저 화면 확인 (데스크톱·모바일·라이트)
+- [ ] 4. 커밋 → push → Vercel 자동 배포 → 실서버 확인 → progress 기록
