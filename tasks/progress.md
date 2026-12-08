@@ -104,3 +104,13 @@
 6. 테스트: 정상 작성 201 / 빈 이름·501자·31자 이름 400 / 작성시간 조작·id 지정·수정·삭제 차단 / CORS 사전확인 통과 / 브라우저 목록 표시
    - 한글 요청이 깨진 건 Git Bash → curl 인코딩 문제 (UTF-8 파일로 재시험해 통과)
 7. 커밋·push 안 함 — Vercel 에 키 설정 전이라 배포 시 방명록이 깨짐
+
+## 2026-12-08 — 방명록 실서버 배포
+
+1. Vercel 환경변수 SUPABASE_URL / SUPABASE_ANON_KEY 등록 (Production·Preview, .env.local 에서 stdin 으로 전달 — 화면·명령 기록에 키 안 남김)
+2. `portfolio/build.js` — dist/ 로 사이트 복사 + config.js 생성, 키 없음·관리자 키면 빌드 실패 (로컬에서 실패/성공 케이스 확인)
+3. `vercel.json` 에 buildCommand=node build.js, outputDirectory=dist / `.gitignore` 에 portfolio/dist/
+4. 키 문자열 검사 통과 → 커밋 b4ff02c → push → 빌드 로그에서 build.js 실행 확인
+5. 실서버: config.js 값이 .env.local 과 지문 일치, 방명록 목록 표시, CSP 차단 0, 실서버 출처 CORS 통과, build.js·dist·.env.local·supabase/·scripts/ 모두 비공개
+   - 중간 "불일치" 는 비교 스크립트의 /tmp 경로 문제 (재확인 시 일치)
+6. 로컬 개발 서버 재시작 (build.js·dist 도 404 처리)

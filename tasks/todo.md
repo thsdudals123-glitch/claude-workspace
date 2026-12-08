@@ -109,12 +109,12 @@
 - [x] 7. 로컬 테스트: 읽기·쓰기·검증·수정/삭제 차단 확인
 - ⚠️ 이번엔 commit/push 안 함 (push = 자동 배포인데, Vercel 에 키 설정 전이라 방명록이 깨진 채 배포됨)
 - [ ] 8. (사용자) Supabase 대시보드에서 테스트 글(id 2, 이름 "테스트") 삭제
-- [ ] 9. 배포 준비: Vercel 환경변수 + 빌드 시 config.js 생성 → 그 다음 커밋·push
+- [x] 9. 배포 준비 → 아래 '방명록 실서버 배포' 에서 완료
 
-## 2026-12-08 — 방명록 실서버 배포 (🔄 진행 중)
+## 2026-12-08 — 방명록 실서버 배포 (✅ 완료)
 
 - [x] 1. Vercel 환경변수 SUPABASE_URL / SUPABASE_ANON_KEY 등록 (production + preview)
 - [x] 2. `portfolio/build.js` — dist/ 로 사이트 파일 복사 + 환경변수로 config.js 생성 (키 없음·관리자 키면 빌드 실패), vercel.json 에 buildCommand/outputDirectory
 - [x] 3. 로컬 빌드 확인
-- [ ] 4. 키 섞임 검사 → 커밋 → push → 자동 배포
-- [ ] 5. 실서버: 방명록 목록 표시 · CSP · 비공개 파일 404 확인
+- [x] 4. 키 섞임 검사 → 커밋 → push → 자동 배포
+- [x] 5. 실서버: 방명록 목록 표시 · CSP · 비공개 파일 404 확인
