@@ -11,6 +11,7 @@ Claude Code와 함께 작업하는 **메인 작업 폴더**입니다.
 ├── CLAUDE.md              # Claude Code 지침서 (규칙·소통 방식·작업 원칙)
 ├── README.md              # 지금 보고 있는 파일 — 폴더 안내
 ├── SECURITY.md            # 🚨 키 노출 시 비상 매뉴얼
+├── DEPLOY.md              # 🚀 포트폴리오 Vercel 배포 가이드
 ├── .gitignore             # Git에 올리지 않을 파일 목록
 ├── .env                   # 🔒 API 키·비밀번호 (Git 제외 · 절대 공유 금지)
 ├── weather.txt            # 강남구 날씨·미세먼지 기록 (매일 09:00 자동 추가)
@@ -23,8 +24,11 @@ Claude Code와 함께 작업하는 **메인 작업 폴더**입니다.
 │   ├── weather.ps1        # 날씨·대기질 API 조회 → weather.txt 에 추가
 │   └── send_discord.ps1   # weather.txt 최신 기록 → 디스코드 전송 (.env 웹후크 사용)
 │
-├── portfolio/
-│   └── index.html         # 포트폴리오 웹페이지
+├── portfolio/             # 🌐 Vercel 배포 폴더 (Root Directory = portfolio)
+│   ├── index.html         # 포트폴리오 웹페이지 (기본 다크 + 전환 버튼)
+│   ├── 404.html           # 없는 주소 접속 시 페이지
+│   ├── favicon.svg        # 브라우저 탭 아이콘
+│   └── vercel.json        # Vercel 설정 (깔끔한 주소 + 보안 헤더)
 │
 └── docs/                  # 🔒 개인 문서 (Git 제외)
     ├── resume.pdf         #    이력서
