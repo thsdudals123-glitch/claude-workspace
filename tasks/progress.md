@@ -77,3 +77,10 @@
 5. `portfolio/.vercelignore`(.env*, .vercel, .gitignore) 추가, DEPLOY.md 에 현재 배포 상태 기록
 6. main push → Git 자동 배포 Ready
 7. 실서버 검증: / 200, CLAUDE.md·SECURITY.md·.env·.env.local·.vercel·vercel.json 등 전부 404, 커스텀 404, 보안 헤더 5종 + HSTS, CSP 아래 스크립트 정상, 화면 확인
+
+## 2026-12-08 — 포트폴리오 배경 남색으로 변경
+
+1. 다크 테마 색상표 교체: 배경 #0b1a33(남색), 카드 #11254a, 선 #1e3560, 글자 #f1f5f9, 보조 #a7b4cc, 배지 #0f3b4c — 대비 검사 전부 WCAG AA 통과 (본문 15.8:1)
+2. 404 페이지·파비콘·theme-color 도 같은 남색으로 통일, 라이트 테마는 변경 없음
+3. 로컬 스크린샷 확인 (404 가 라이트로 보인 건 테스트 iframe 이 localStorage 공유한 탓 — 단독 실행 시 남색 정상)
+4. 커밋 aeecb57 → main push → Vercel 자동 배포 Ready → 실서버에서 남색 반영 확인
