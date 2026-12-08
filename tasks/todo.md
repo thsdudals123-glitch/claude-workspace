@@ -96,3 +96,25 @@
 - [x] 2. `portfolio/index.html` 내용 교체 (남색 디자인·테마 전환 유지)
 - [x] 3. 민감정보 미포함 자동 검사 + 브라우저 화면 확인 (데스크톱·모바일·라이트)
 - [x] 4. 커밋 → push → Vercel 자동 배포 → 실서버 확인 → progress 기록
+
+## 2026-12-08 — 포트폴리오 방명록 (Supabase) — 로컬 테스트까지 (✅ 완료 · 미커밋)
+
+- 연결: Supabase URL 은 키의 ref 로 확인 → `https://hniohtyjrkyopwedzski.supabase.co` (전달받은 URL 은 Vercel 주소였음)
+- [x] 1. `portfolio/.env.local` 에 SUPABASE_URL / SUPABASE_ANON_KEY 추가 (기존 VERCEL 토큰 유지), `.gitignore` 에 `.env.local` 명시
+- [x] 2. `supabase/messages.sql` — messages(id, name, content, created_at) + RLS(누구나 읽기·작성, 수정·삭제 불가)
+- [x] 3. (사용자) Supabase SQL Editor 에서 messages.sql 실행 — anon 키로는 테이블 생성 불가
+- [x] 4. `portfolio/index.html` 맨 아래 방명록 폼 + 목록 UI (supabase-js 없이 REST 직접 호출, textContent 로 XSS 방지)
+- [x] 5. `scripts/portfolio-dev.js` — 로컬 서버: .env.local → /config.js 로 전달, vercel.json 헤더 적용
+- [x] 6. CSP `connect-src` 에 Supabase 주소 추가
+- [x] 7. 로컬 테스트: 읽기·쓰기·검증·수정/삭제 차단 확인
+- ⚠️ 이번엔 commit/push 안 함 (push = 자동 배포인데, Vercel 에 키 설정 전이라 방명록이 깨진 채 배포됨)
+- [ ] 8. (사용자) Supabase 대시보드에서 테스트 글(id 2, 이름 "테스트") 삭제
+- [ ] 9. 배포 준비: Vercel 환경변수 + 빌드 시 config.js 생성 → 그 다음 커밋·push
+
+## 2026-12-08 — 방명록 실서버 배포 (🔄 진행 중)
+
+- [x] 1. Vercel 환경변수 SUPABASE_URL / SUPABASE_ANON_KEY 등록 (production + preview)
+- [x] 2. `portfolio/build.js` — dist/ 로 사이트 파일 복사 + 환경변수로 config.js 생성 (키 없음·관리자 키면 빌드 실패), vercel.json 에 buildCommand/outputDirectory
+- [x] 3. 로컬 빌드 확인
+- [ ] 4. 키 섞임 검사 → 커밋 → push → 자동 배포
+- [ ] 5. 실서버: 방명록 목록 표시 · CSP · 비공개 파일 404 확인

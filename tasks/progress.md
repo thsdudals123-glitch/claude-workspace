@@ -93,3 +93,14 @@
 4. `portfolio/index.html` 재작성: 소개·통계(8년+/14건/5곳)·기술 스택 4분류·경력 5개사 14개 프로젝트·학력·자격증·연락처/희망근무. 남색 디자인·테마 전환 유지
 5. 검증: 민감정보 문자열 검사 통과, 데스크톱/375px 가로 넘침 없음, 다크·라이트·모바일 스크린샷 확인
 6. 커밋 927a472 → push → Vercel 자동 배포 → 실서버에서 새 내용·민감정보 없음·PDF/백업 404 확인
+
+## 2026-12-08 — 포트폴리오 방명록 (Supabase) 로컬 완성
+
+1. 전달받은 URL 이 Vercel 주소 → anon 키의 ref 로 Supabase 주소 확인 (hniohtyjrkyopwedzski.supabase.co)
+2. `portfolio/.env.local` 에 SUPABASE_URL/ANON_KEY 추가 (기존 VERCEL 토큰 유지), `.gitignore` 에 `.env.local` 명시
+3. `supabase/messages.sql` 작성 → 사용자가 SQL Editor 에서 실행
+4. 방명록 UI (폼 + 최신 50개 목록, textContent 렌더링, 숨은 칸 봇 차단, 30초 쿨다운), CSP connect-src 에 Supabase 추가
+5. `scripts/portfolio-dev.js` 로컬 서버 (.env.local → /config.js, 숨김 파일 차단, service_role 키 감지 시 실행 거부)
+6. 테스트: 정상 작성 201 / 빈 이름·501자·31자 이름 400 / 작성시간 조작·id 지정·수정·삭제 차단 / CORS 사전확인 통과 / 브라우저 목록 표시
+   - 한글 요청이 깨진 건 Git Bash → curl 인코딩 문제 (UTF-8 파일로 재시험해 통과)
+7. 커밋·push 안 함 — Vercel 에 키 설정 전이라 배포 시 방명록이 깨짐

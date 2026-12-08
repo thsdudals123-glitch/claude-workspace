@@ -30,3 +30,9 @@ Thumbs.db
 
 # ===== Vercel 연결 정보 (커밋 금지) =====
 .vercel/
+
+# ===== 로컬 환경변수 (Supabase 등) =====
+.env.local
+
+# ===== 빌드 결과물 =====
+portfolio/dist/

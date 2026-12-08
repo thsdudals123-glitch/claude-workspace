@@ -150,6 +150,40 @@
     .contact .label { font-size: 0.85rem; color: var(--muted); }
     .contact .value { font-weight: 600; margin-top: 4px; overflow-wrap: anywhere; }
 
+    /* 방명록 */
+    .gb-form {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 24px; display: grid; gap: 14px;
+    }
+    .gb-form label { display: grid; gap: 6px; font-size: 0.9rem; color: var(--muted); }
+    .gb-form input, .gb-form textarea {
+      font: inherit; color: var(--text); background: var(--bg);
+      border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; width: 100%;
+    }
+    .gb-form textarea { min-height: 96px; resize: vertical; }
+    .gb-form input:focus, .gb-form textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
+    .gb-form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    .gb-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .gb-count { font-size: 0.8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .gb-form button {
+      font: inherit; font-weight: 600; cursor: pointer; padding: 11px 22px; border-radius: 10px;
+      background: var(--accent); color: var(--bg); border: 1px solid var(--accent);
+    }
+    .gb-form button:disabled { opacity: .55; cursor: not-allowed; }
+    .gb-status { font-size: 0.9rem; min-height: 1.5em; }
+    .gb-status.ok { color: var(--accent); }
+    .gb-status.err { color: #f87171; }
+    :root[data-theme="light"] .gb-status.err { color: #b91c1c; }
+    .gb-list { list-style: none; display: grid; gap: 12px; margin-top: 24px; }
+    .gb-item {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 22px;
+    }
+    .gb-item .meta { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .gb-item .who { font-weight: 700; }
+    .gb-item time { font-size: 0.82rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .gb-item p { margin-top: 6px; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--text); }
+    .gb-empty { color: var(--muted); text-align: center; padding: 24px; border: 1px dashed var(--line); border-radius: var(--radius); }
+
     footer { padding: 40px 0; text-align: center; color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--line); }
 
     /* 반응형: 태블릿·모바일 */
@@ -186,7 +220,8 @@
           <li><a href="#skills">기술</a></li>
           <li><a href="#career">경력</a></li>
           <li class="hide-sm"><a href="#education">학력·자격</a></li>
-          <li><a href="#contact">연락처</a></li>
+          <li class="hide-sm"><a href="#contact">연락처</a></li>
+          <li><a href="#guestbook">방명록</a></li>
         </ul>
         <button type="button" class="theme-toggle" id="theme-toggle"></button>
       </div>
@@ -418,6 +453,30 @@
         </div>
       </div>
     </section>
+
+    <section id="guestbook">
+      <div class="wrap">
+        <h2>방명록 <small>한 줄 남겨주세요</small></h2>
+        <form class="gb-form" id="gb-form" novalidate>
+          <label>이름
+            <input type="text" name="name" id="gb-name" maxlength="30" autocomplete="nickname" required>
+          </label>
+          <label>메시지
+            <textarea name="content" id="gb-content" maxlength="500" required></textarea>
+          </label>
+          <!-- 봇 차단용 숨은 칸 (사람은 보이지 않아 비워둠) -->
+          <label class="hp" aria-hidden="true">웹사이트
+            <input type="text" name="website" id="gb-website" tabindex="-1" autocomplete="off">
+          </label>
+          <div class="gb-row">
+            <span class="gb-count" id="gb-count">0 / 500</span>
+            <button type="submit" id="gb-submit">남기기</button>
+          </div>
+          <div class="gb-status" id="gb-status" role="status" aria-live="polite"></div>
+        </form>
+        <ul class="gb-list" id="gb-list" aria-live="polite"></ul>
+      </div>
+    </section>
   </main>
 
   <footer>© 2026 손영민. All rights reserved.</footer>
@@ -444,6 +503,110 @@
       });
 
       render();
+    })();
+  </script>
+
+  <!-- 방명록 연결 정보: 로컬은 dev 서버가, 배포는 빌드 단계가 만들어 줌 (Git 에는 없음) -->
+  <script src="/config.js"></script>
+  <script>
+    // 방명록 (Supabase REST API 직접 호출 — 외부 라이브러리 없음)
+    (function () {
+      var cfg = window.GUESTBOOK_CONFIG || {};
+      var form = document.getElementById("gb-form");
+      var nameEl = document.getElementById("gb-name");
+      var contentEl = document.getElementById("gb-content");
+      var trapEl = document.getElementById("gb-website");
+      var btn = document.getElementById("gb-submit");
+      var statusEl = document.getElementById("gb-status");
+      var countEl = document.getElementById("gb-count");
+      var listEl = document.getElementById("gb-list");
+      var COOLDOWN_MS = 30 * 1000; // 같은 브라우저에서 30초에 한 번만
+
+      function setStatus(msg, kind) {
+        statusEl.textContent = msg;
+        statusEl.className = "gb-status" + (kind ? " " + kind : "");
+      }
+
+      if (!cfg.url || !cfg.anonKey) {
+        setStatus("방명록을 준비 중이에요.", "err");
+        btn.disabled = true;
+        return;
+      }
+
+      var api = cfg.url.replace(/\/+$/, "") + "/rest/v1/messages";
+      var headers = { apikey: cfg.anonKey, Authorization: "Bearer " + cfg.anonKey };
+
+      function fmt(iso) {
+        var d = new Date(iso);
+        return d.toLocaleString("ko-KR", { year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" });
+      }
+
+      // ⚠️ 방문자 글은 반드시 textContent 로 넣기 (innerHTML 금지 → 스크립트 삽입 방지)
+      function renderList(rows) {
+        listEl.textContent = "";
+        if (!rows.length) {
+          var empty = document.createElement("li");
+          empty.className = "gb-empty";
+          empty.textContent = "아직 방명록이 없어요. 첫 글을 남겨주세요!";
+          listEl.appendChild(empty);
+          return;
+        }
+        rows.forEach(function (r) {
+          var li = document.createElement("li"); li.className = "gb-item";
+          var meta = document.createElement("div"); meta.className = "meta";
+          var who = document.createElement("span"); who.className = "who"; who.textContent = r.name;
+          var time = document.createElement("time"); time.dateTime = r.created_at; time.textContent = fmt(r.created_at);
+          var p = document.createElement("p"); p.textContent = r.content;
+          meta.appendChild(who); meta.appendChild(time);
+          li.appendChild(meta); li.appendChild(p);
+          listEl.appendChild(li);
+        });
+      }
+
+      function load() {
+        return fetch(api + "?select=id,name,content,created_at&order=created_at.desc&limit=50", { headers: headers })
+          .then(function (res) { if (!res.ok) throw new Error("HTTP " + res.status); return res.json(); })
+          .then(renderList)
+          .catch(function () { setStatus("방명록을 불러오지 못했어요. 잠시 후 다시 시도해주세요.", "err"); });
+      }
+
+      contentEl.addEventListener("input", function () {
+        countEl.textContent = contentEl.value.length + " / 500";
+      });
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var name = nameEl.value.trim();
+        var content = contentEl.value.trim();
+
+        if (trapEl.value) return; // 숨은 칸이 채워졌으면 봇으로 보고 무시
+        if (!name || name.length > 30) { setStatus("이름은 1~30자로 입력해주세요.", "err"); nameEl.focus(); return; }
+        if (!content || content.length > 500) { setStatus("메시지는 1~500자로 입력해주세요.", "err"); contentEl.focus(); return; }
+
+        var last = 0;
+        try { last = +localStorage.getItem("gb-last") || 0; } catch (err) {}
+        var wait = COOLDOWN_MS - (Date.now() - last);
+        if (wait > 0) { setStatus(Math.ceil(wait / 1000) + "초 후에 다시 남길 수 있어요.", "err"); return; }
+
+        btn.disabled = true;
+        setStatus("저장 중…");
+        fetch(api, {
+          method: "POST",
+          headers: Object.assign({ "Content-Type": "application/json", Prefer: "return=minimal" }, headers),
+          body: JSON.stringify({ name: name, content: content })
+        })
+          .then(function (res) {
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            try { localStorage.setItem("gb-last", String(Date.now())); } catch (err) {}
+            contentEl.value = ""; countEl.textContent = "0 / 500";
+            setStatus("방명록을 남겼어요. 감사합니다!", "ok");
+            return load();
+          })
+          .catch(function () { setStatus("저장하지 못했어요. 잠시 후 다시 시도해주세요.", "err"); })
+          .then(function () { btn.disabled = false; });
+      });
+
+      load();
     })();
   </script>
 
