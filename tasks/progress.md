@@ -42,3 +42,14 @@
 5. 첫 커밋 `Initial setup` (10개 파일) → private 레포 생성 후 push
 6. 확인: visibility = PRIVATE, 원격 파일 10개, `.env`·`docs/` 없음
 - 레포: https://github.com/thsdudals123-glitch/claude-workspace
+
+## 2026-12-08 — 포트폴리오 다크모드 (브랜치 → main 머지)
+
+1. 작업 기록을 main 에 먼저 커밋 (`Update task logs`)
+2. 브랜치 `feature/dark-mode` 생성 → `portfolio/index.html` 수정
+   - 기본 테마를 다크로 (OS 설정과 무관), 라이트는 버튼 선택 시에만
+   - 메뉴 오른쪽 ☀️/🌙 전환 버튼, 선택은 localStorage 에 저장
+   - 화면 그리기 전에 저장된 테마 적용 → 깜빡임 방지
+3. Chrome headless 로 검증: 기본 다크 / 1회 클릭 라이트 / 2회 클릭 다크 / 다시 열어도 선택 유지 / 375px 모바일 폭 정상
+   - 테스트 중 두 번 헷갈린 결과(같은 프로필 재사용, 🌙 이모지 grep 누락, 크롬 최소 창 폭 500px)는 모두 테스트 방법 문제였고 코드 문제 아님
+4. `--no-ff` 로 main 에 머지 → main·브랜치 모두 GitHub push, 원격 main = 로컬 main (a92e83b) 확인

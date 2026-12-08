@@ -61,11 +61,11 @@
 - [x] 5. `gh repo create claude-workspace --private` 로 비공개 레포 생성 + push
 - [x] 6. GitHub에서 private 여부·파일 목록 확인 → progress.md 기록
 
-## 2026-12-08 — 포트폴리오 다크모드 (🔄 진행 중 · 기본 다크 + 전환 버튼)
+## 2026-12-08 — 포트폴리오 다크모드 (✅ 완료 · 기본 다크 + 전환 버튼)
 
 - [x] 0. 미커밋 상태인 `tasks/todo.md`, `tasks/progress.md` 를 main 에 먼저 커밋 (브랜치에 섞이지 않게)
-- [ ] 1. 새 브랜치 `feature/dark-mode` 만들기
-- [ ] 2. `portfolio/index.html` 다크모드 적용 (방식은 사용자 선택)
-- [ ] 3. 브라우저로 열어 스크린샷 확인 (다크 배경·글자 대비·버튼·모바일 폭)
-- [ ] 4. 문제 없으면 브랜치 커밋 → main 에 머지
-- [ ] 5. GitHub 에 push (main + 브랜치) → 원격 반영 확인 → progress.md 기록
+- [x] 1. 새 브랜치 `feature/dark-mode` 만들기
+- [x] 2. `portfolio/index.html` 다크모드 적용 (방식은 사용자 선택)
+- [x] 3. 브라우저로 열어 스크린샷 확인 (다크 배경·글자 대비·버튼·모바일 폭)
+- [x] 4. 문제 없으면 브랜치 커밋 → main 에 머지
+- [x] 5. GitHub 에 push (main + 브랜치) → 원격 반영 확인 → progress.md 기록
