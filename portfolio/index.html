@@ -4,6 +4,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>손영민 · 개발자 포트폴리오</title>
+  <meta name="description" content="반복되는 일을 자동화하는 개발자 손영민의 포트폴리오입니다. 백엔드·풀스택 경력과 연락처를 소개합니다.">
+  <meta name="theme-color" content="#0c0a09">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+  <!-- 링크 공유 미리보기 (카카오톡·슬랙·SNS) -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="손영민 · 개발자 포트폴리오">
+  <meta property="og:description" content="반복되는 일을 자동화하는 개발자 손영민의 포트폴리오입니다.">
+  <meta name="twitter:card" content="summary">
   <style>
     /* 기본 = 다크모드 */
     :root {
@@ -92,7 +102,7 @@
     }
 
     /* 연락처 */
-    .contact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .contact-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
     .contact {
       background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
       padding: 24px; text-decoration: none; transition: border-color .15s, transform .15s;
@@ -208,17 +218,9 @@
       <div class="wrap">
         <h2>연락처</h2>
         <div class="contact-grid">
-          <a class="contact" href="mailto:your.email@example.com">
-            <div class="label">Email</div>
-            <div class="value">your.email@example.com</div>
-          </a>
-          <a class="contact" href="https://github.com/your-github" target="_blank" rel="noopener">
+          <a class="contact" href="https://github.com/thsdudals123-glitch" target="_blank" rel="noopener">
             <div class="label">GitHub</div>
-            <div class="value">github.com/your-github</div>
-          </a>
-          <a class="contact" href="https://blog.example.com" target="_blank" rel="noopener">
-            <div class="label">Blog</div>
-            <div class="value">blog.example.com</div>
+            <div class="value">github.com/thsdudals123-glitch</div>
           </a>
         </div>
       </div>
