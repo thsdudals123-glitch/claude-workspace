@@ -53,3 +53,15 @@
 3. Chrome headless 로 검증: 기본 다크 / 1회 클릭 라이트 / 2회 클릭 다크 / 다시 열어도 선택 유지 / 375px 모바일 폭 정상
    - 테스트 중 두 번 헷갈린 결과(같은 프로필 재사용, 🌙 이모지 grep 누락, 크롬 최소 창 폭 500px)는 모두 테스트 방법 문제였고 코드 문제 아님
 4. `--no-ff` 로 main 에 머지 → main·브랜치 모두 GitHub push, 원격 main = 로컬 main (a92e83b) 확인
+
+## 2026-12-08 — 포트폴리오 Vercel 배포 준비 (브랜치 → main 머지)
+
+1. 브랜치 `feature/deploy-setup` 생성
+2. `portfolio/vercel.json` — cleanUrls + 보안 헤더 5종 (CSP, X-Frame-Options 등)
+3. `portfolio/index.html` — description·Open Graph 메타 태그, 파비콘 연결, 연락처는 GitHub 만 남김(이메일·블로그 예시 값 제거)
+4. `portfolio/404.html`(다크 디자인, 저장된 테마 반영), `portfolio/favicon.svg`("손" 아이콘) 추가
+5. `DEPLOY.md` 배포 가이드 + README 폴더 구조 반영
+6. 로컬에서 Vercel 흉내 서버로 검증: 포트폴리오 밖 파일(CLAUDE.md 등) 404, 커스텀 404, 헤더 적용, CSP 아래서 테마 전환 정상, 모바일 375px 정상
+   - 테스트 서버 자체 버그 2개(경로 구분자 비교, 깨진 URL 디코딩) 수정 후 재검증 — 포트폴리오 코드 문제 아님
+7. main 머지 → push, 원격 main = 로컬 main (27cd9da) 확인
+- 남은 일: 사용자가 Vercel 에서 직접 배포 (Root Directory = portfolio 필수)

@@ -69,3 +69,13 @@
 - [x] 3. 브라우저로 열어 스크린샷 확인 (다크 배경·글자 대비·버튼·모바일 폭)
 - [x] 4. 문제 없으면 브랜치 커밋 → main 에 머지
 - [x] 5. GitHub 에 push (main + 브랜치) → 원격 반영 확인 → progress.md 기록
+
+## 2026-12-08 — 포트폴리오 Vercel 배포 준비 (✅ 완료 · 배포는 사용자가 DEPLOY.md 보고 직접) — 배포 자체는 사용자가 직접
+
+- [x] 1. 새 브랜치 `feature/deploy-setup` 만들기
+- [x] 2. `portfolio/vercel.json` — 정적 사이트 설정 (빌드 없음, 깔끔한 주소, 보안 헤더, 캐시)
+- [x] 3. `portfolio/index.html` — 검색·공유용 메타 태그(설명, 링크 미리보기), 파비콘(아이콘), 연락처 처리
+- [x] 4. `portfolio/404.html` — 없는 주소로 들어왔을 때 보여줄 페이지 (다크모드 디자인 통일)
+- [x] 5. `DEPLOY.md` — Vercel 직접 배포 단계별 가이드 (⚠️ Root Directory = portfolio 필수)
+- [x] 6. 로컬 서버로 실제 확인 (메인·404·헤더) → main 머지 → GitHub push → progress.md 기록
+- [ ] 7. (사용자) DEPLOY.md 따라 Vercel 배포 — **Root Directory = portfolio**, 배포 후 `/CLAUDE.md` 가 404 인지 확인
