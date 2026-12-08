@@ -78,4 +78,12 @@
 - [x] 4. `portfolio/404.html` — 없는 주소로 들어왔을 때 보여줄 페이지 (다크모드 디자인 통일)
 - [x] 5. `DEPLOY.md` — Vercel 직접 배포 단계별 가이드 (⚠️ Root Directory = portfolio 필수)
 - [x] 6. 로컬 서버로 실제 확인 (메인·404·헤더) → main 머지 → GitHub push → progress.md 기록
-- [ ] 7. (사용자) DEPLOY.md 따라 Vercel 배포 — **Root Directory = portfolio**, 배포 후 `/CLAUDE.md` 가 404 인지 확인
+- [x] 7. → Claude 가 직접 배포하기로 변경 (아래 항목)
+
+## 2026-12-08 — 포트폴리오 Vercel 배포 (🔄 진행 중 · GitHub 자동 배포 + Root Directory=portfolio)
+
+- [ ] 1. (사용자) `! npx vercel login` 으로 브라우저 로그인 — 키·토큰은 Claude 에게 보이지 않게
+- [ ] 2. `.gitignore` 에 `.vercel/` 추가 (Vercel 연결 정보 폴더, 커밋 금지)
+- [ ] 3. `portfolio/` 폴더에서 배포 → 올라가는 파일이 portfolio 4개뿐인지 확인
+- [ ] 4. 실제 주소로 검증: 메인 200 · /CLAUDE.md 404 · 커스텀 404 · 보안 헤더 · 브라우저 화면
+- [ ] 5. DEPLOY.md 에 배포 주소·방식 기록 → 커밋·push → progress.md 기록

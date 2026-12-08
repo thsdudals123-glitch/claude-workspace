@@ -7,6 +7,22 @@
 
 ---
 
+## 📌 현재 배포 상태 (2026-12-08 설정 완료)
+
+| 항목 | 값 |
+|---|---|
+| Vercel 프로젝트 | `sym-portfolio` |
+| 연결된 레포 | `thsdudals123-glitch/claude-workspace` (GitHub) |
+| 배포 방식 | **`main` 에 push → 자동 배포** |
+| Root Directory | **`portfolio`** ✅ (+ 폴더 밖 파일은 빌드에도 사용 안 함) |
+| 업로드 제외 | `portfolio/.vercelignore` → `.env*`, `.vercel`, `.gitignore` |
+
+> 아래 "배포 단계"는 처음 세팅할 때의 참고용이에요. 이미 끝났으니 **이제는 push 만 하면 됩니다.**
+>
+> ⚠️ `portfolio/.env.local` 은 Vercel CLI 가 만든 접속 토큰 파일이에요. Git 에서 제외되어 있고 배포에서도 빠지지만, **절대 공유하지 마세요.**
+
+---
+
 ## ⚠️ 가장 중요한 한 가지
 
 ### Root Directory 를 반드시 `portfolio` 로 지정하세요
