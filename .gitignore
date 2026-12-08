@@ -1,0 +1,30 @@
+# ===== 🔒 비밀 정보 (절대 커밋 금지) =====
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+*credentials*
+*secret*
+
+# ===== 개인정보 · 업무 데이터 =====
+docs/resume.pdf
+docs/sales.csv
+
+# ===== 로그 · 백업 · 임시 파일 =====
+*.log
+*.bak
+*.tmp
+
+# ===== OS / 에디터 =====
+desktop.ini
+Thumbs.db
+.DS_Store
+.vscode/
+.idea/
+
+# ===== Claude Code 로컬 설정 =====
+.claude/settings.local.json

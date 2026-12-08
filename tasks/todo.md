@@ -1,0 +1,62 @@
+# ✅ 오늘 할 일 (todo)
+
+> 작업 시작 시 이 파일을 먼저 확인합니다.
+> 완료한 항목은 `[x]` 로 체크하고, 한 일은 `progress.md` 에 기록합니다.
+
+---
+
+## 2026-12-08 — 작업 환경 구축
+
+- [x] 1. `tasks/` 폴더 + `todo.md`, `progress.md` 생성
+- [x] 2. `SECURITY.md` 비상 매뉴얼 작성
+- [x] 3. `README.md` 로 폴더 구조 정리
+
+## 2026-12-08 — 다운로드 폴더 정리 (✅ 완료)
+
+- [x] 1. `~/Downloads/` 안에 `images/`, `docs/`, `misc/` 폴더 만들기
+- [x] 2. 이미지 3개 → `images/` (png)
+- [x] 3. 문서 4개 → `docs/` (pdf, doc, md)
+- [x] 4. 나머지 6개 → `misc/` (exe, msi, zip, mp4)
+- [x] 5. `desktop.ini` 는 그대로 둠 (Windows 시스템 파일)
+- [x] 6. 이동 후 개수 확인 (14 = 3 + 4 + 6 + 1)
+- 안전장치: `mv -n` (같은 이름이 있으면 덮어쓰지 않고 건너뜀)
+
+## 2026-12-08 — 강남구 날씨·미세먼지 자동 저장 (✅ 완료)
+
+- [x] 1. `scripts/weather.ps1` 작성 (PowerShell — Python 미설치라서)
+  - Open-Meteo 날씨 API + 대기질 API (API 키 불필요)
+  - 강남구 좌표 37.5172, 127.0473
+  - 기온·체감·습도·풍속·날씨상태·최고/최저·강수확률 + PM10·PM2.5 (좋음/보통/나쁨/매우나쁨)
+  - `weather.txt` 에 날짜별로 **아래에 추가** (덮어쓰지 않음)
+  - 실패 시 `weather_error.log` 에 기록
+- [x] 2. 수동 실행 테스트 → `weather.txt` 내용 확인
+- [x] 3. Windows 작업 스케줄러에 "매일 09:00" 등록 (⚠️ 시스템 설정 변경 — 별도 확인)
+- [x] 4. 스케줄러로 즉시 1회 실행해서 동작 확인
+- [x] 5. progress.md 기록
+
+## 2026-12-08 — 날씨 정보 디스코드 전송 (🔄 채널 확인 + 4단계 대기)
+
+- [x] 1. (사용자) 디스코드 웹후크 만들기 → `.env` 에 `DISCORD_WEBHOOK_URL=...` 직접 저장
+- [x] 2. `scripts/send_discord.ps1` 새로 작성 (기존 weather.ps1 은 수정 안 함)
+  - `.env` 에서 웹후크 주소 읽기 (코드에 하드코딩 X, 화면 출력 X)
+  - `weather.txt` 의 **마지막 기록**을 디스코드로 전송
+  - 마지막 기록이 오늘 날짜가 아니면 "⚠️ 오늘 날씨 수집 실패" 메시지 전송
+  - 실패 시 `weather_error.log` 에 기록
+- [ ] 3. 수동 실행 테스트 → 디스코드 채널에서 메시지 확인
+- [ ] 4. 작업 스케줄러 `WeatherGangnam` 에 두 번째 동작으로 추가 (weather.ps1 → send_discord.ps1 순서)
+- [ ] 5. 스케줄러 즉시 실행으로 전체 흐름 확인 + progress.md 기록
+
+## 다음에 할 일 (제안)
+
+- [ ] `.env` 파일 만들고 키 넣기 (직접 입력 — Claude에게 키를 보여주지 말 것)
+- [ ] `.gitignore` 만들기 (`.env`, `*.key`, `*.pem` 등 제외) — Git 사용 시
+- [ ] `~/.ssh/oracle-server.key` 배치 + `~/.ssh/config` 에 `oracle-server` 별칭 등록
+
+## 2026-12-08 — GitHub private 레포 업로드 (⏳ 승인 대기)
+
+- [ ] 1. `.gitignore` 작성 — `.env`, `*.key`, `*.pem`, `id_rsa*`, `*credentials*`, `*.log`, `*.bak` 등 제외
+- [ ] 2. `README.md` 폴더 구조 업데이트 (docs/, portfolio/, scripts/, weather.txt 반영)
+- [ ] 3. `git init` → `git add .` → **올라갈 파일 목록 확인** (민감 파일 없는지 검사)
+- [ ] 4. 첫 커밋 `"Initial setup"`
+- [ ] 5. `gh repo create claude-workspace --private` 로 비공개 레포 생성 + push
+- [ ] 6. GitHub에서 private 여부·파일 목록 확인 → progress.md 기록
