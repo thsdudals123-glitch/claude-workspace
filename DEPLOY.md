@@ -11,7 +11,8 @@
 
 | 항목 | 값 |
 |---|---|
-| Vercel 프로젝트 | `sym-portfolio` |
+| 🌐 사이트 주소 | **https://sym-portfolio-one.vercel.app** |
+| Vercel 프로젝트 | `sym-portfolio` (계정 thsdudals123-2203) |
 | 연결된 레포 | `thsdudals123-glitch/claude-workspace` (GitHub) |
 | 배포 방식 | **`main` 에 push → 자동 배포** |
 | Root Directory | **`portfolio`** ✅ (+ 폴더 밖 파일은 빌드에도 사용 안 함) |

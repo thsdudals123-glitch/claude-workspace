@@ -65,3 +65,15 @@
    - 테스트 서버 자체 버그 2개(경로 구분자 비교, 깨진 URL 디코딩) 수정 후 재검증 — 포트폴리오 코드 문제 아님
 7. main 머지 → push, 원격 main = 로컬 main (27cd9da) 확인
 - 남은 일: 사용자가 Vercel 에서 직접 배포 (Root Directory = portfolio 필수)
+
+## 2026-12-08 — 포트폴리오 Vercel 배포 완료
+
+- 🌐 https://sym-portfolio-one.vercel.app (sym-portfolio 는 이미 사용 중인 이름이라 `-one` 자동 부여)
+1. 사용자가 `npx vercel login` 으로 로그인 (첫 시도는 완료 안 됨 → auth 파일 없음 확인 후 재시도)
+2. `.gitignore` 에 `.vercel/` 추가
+3. `vercel link` 시 예상 밖 동작: GitHub 레포 자동 연결 + Root Directory `.` + `portfolio/.env.local`(OIDC 토큰) 생성 → push 전에 멈추고 사용자 확인
+   - 사용자 선택: 자동 배포 유지 / .env.local 은 업로드에서만 제외
+4. `vercel project update` 로 Root Directory=portfolio, 폴더 밖 소스 사용 안 함 → inspect 로 확인 후에야 push
+5. `portfolio/.vercelignore`(.env*, .vercel, .gitignore) 추가, DEPLOY.md 에 현재 배포 상태 기록
+6. main push → Git 자동 배포 Ready
+7. 실서버 검증: / 200, CLAUDE.md·SECURITY.md·.env·.env.local·.vercel·vercel.json 등 전부 404, 커스텀 404, 보안 헤더 5종 + HSTS, CSP 아래 스크립트 정상, 화면 확인
