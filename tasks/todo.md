@@ -49,14 +49,23 @@
 ## 다음에 할 일 (제안)
 
 - [ ] `.env` 파일 만들고 키 넣기 (직접 입력 — Claude에게 키를 보여주지 말 것)
-- [ ] `.gitignore` 만들기 (`.env`, `*.key`, `*.pem` 등 제외) — Git 사용 시
+- [x] `.gitignore` 만들기 (`.env`, `*.key`, `*.pem` 등 제외) — Git 사용 시
 - [ ] `~/.ssh/oracle-server.key` 배치 + `~/.ssh/config` 에 `oracle-server` 별칭 등록
 
-## 2026-12-08 — GitHub private 레포 업로드 (⏳ 승인 대기)
+## 2026-12-08 — GitHub private 레포 업로드 (✅ 완료)
 
-- [ ] 1. `.gitignore` 작성 — `.env`, `*.key`, `*.pem`, `id_rsa*`, `*credentials*`, `*.log`, `*.bak` 등 제외
-- [ ] 2. `README.md` 폴더 구조 업데이트 (docs/, portfolio/, scripts/, weather.txt 반영)
-- [ ] 3. `git init` → `git add .` → **올라갈 파일 목록 확인** (민감 파일 없는지 검사)
-- [ ] 4. 첫 커밋 `"Initial setup"`
-- [ ] 5. `gh repo create claude-workspace --private` 로 비공개 레포 생성 + push
-- [ ] 6. GitHub에서 private 여부·파일 목록 확인 → progress.md 기록
+- [x] 1. `.gitignore` 작성 — `.env`, `*.key`, `*.pem`, `id_rsa*`, `*credentials*`, `*.log`, `*.bak` 등 제외
+- [x] 2. `README.md` 폴더 구조 업데이트 (docs/, portfolio/, scripts/, weather.txt 반영)
+- [x] 3. `git init` → `git add .` → **올라갈 파일 목록 확인** (민감 파일 없는지 검사)
+- [x] 4. 첫 커밋 `"Initial setup"`
+- [x] 5. `gh repo create claude-workspace --private` 로 비공개 레포 생성 + push
+- [x] 6. GitHub에서 private 여부·파일 목록 확인 → progress.md 기록
+
+## 2026-12-08 — 포트폴리오 다크모드 (🔄 진행 중 · 기본 다크 + 전환 버튼)
+
+- [x] 0. 미커밋 상태인 `tasks/todo.md`, `tasks/progress.md` 를 main 에 먼저 커밋 (브랜치에 섞이지 않게)
+- [ ] 1. 새 브랜치 `feature/dark-mode` 만들기
+- [ ] 2. `portfolio/index.html` 다크모드 적용 (방식은 사용자 선택)
+- [ ] 3. 브라우저로 열어 스크린샷 확인 (다크 배경·글자 대비·버튼·모바일 폭)
+- [ ] 4. 문제 없으면 브랜치 커밋 → main 에 머지
+- [ ] 5. GitHub 에 push (main + 브랜치) → 원격 반영 확인 → progress.md 기록

@@ -32,3 +32,13 @@
 1. winget 으로 `GitHub.cli` 설치 (공식 저장소, 설치 파일 해시 검증 통과)
 2. `gh version 2.106.1` 실행 확인 — 위치 `C:\Program Files\GitHub CLI\gh.exe`
 3. 로그인(`gh auth login`)은 아직 안 함
+
+## 2026-12-08 — GitHub private 레포 업로드
+
+1. `.gitignore` 작성 — `.env`, 키 파일(`*.key`, `*.pem`, `id_rsa*`), `*credentials*`, 로그·백업, `docs/`(이력서·매출 데이터) 제외
+2. `README.md` 폴더 구조에 `scripts/`, `portfolio/`, `docs/`, `weather.txt`, `.gitignore` 추가
+3. 커밋 전 비밀키 검사 → 노출 없음
+4. Git 사용자 정보를 GitHub noreply 이메일로 설정 (이 폴더에만, 개인 이메일 비노출)
+5. 첫 커밋 `Initial setup` (10개 파일) → private 레포 생성 후 push
+6. 확인: visibility = PRIVATE, 원격 파일 10개, `.env`·`docs/` 없음
+- 레포: https://github.com/thsdudals123-glitch/claude-workspace
